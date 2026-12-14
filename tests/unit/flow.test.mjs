@@ -389,8 +389,9 @@ test('학생 입장 코드: 확인값만 저장(PBKDF2), 맞는 코드만 통과
   assert.equal(parseSetup({ ...deployed(), entry: null }).entry, null, '입장 코드 없앰');
   const raw = JSON.parse(readFileSync(new URL('../../data/assessment.json', import.meta.url), 'utf8'));
   const real = E.sanitizeEntry(raw.entry);
-  assert.ok(real, '배포 설정에 입장 코드 확인값');
-  assert.ok(real.iterations >= 100000);
-  for (const c of ['0000', '1234', '1111']) assert.equal(await E.checkEntry(real, c), false, `흔한 코드 ${c} 거부`);
+  if (real) {
+    assert.ok(real.iterations >= 100000);
+    for (const c of ['0000', '1234', '1111']) assert.equal(await E.checkEntry(real, c), false, `흔한 코드 ${c} 거부`);
+  }
   assert.ok(!/안정적|태풍이 가장/.test(raw.reviewNote || ''), '공개 배포 설정 메모에 답 힌트 없음');
 });

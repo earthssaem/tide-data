@@ -27,10 +27,5 @@
    "end": "2022-09-30 00:00"
   }
  },
- "entry": {
-  "alg": "PBKDF2-SHA256",
-  "iterations": 200000,
-  "salt": "5pUeYDvRsIREUU4wYkLTWg==",
-  "hash": "MZWW5Dcl+EmMkJ0nwm2AM1bchKQNTOTuM59teQ9vtiQ="
- }
+ "entry": null
 }

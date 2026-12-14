@@ -98,18 +98,13 @@ const fmtV = (v) => (Math.round(v * 10) / 10).toFixed(1);
 
 try {
   // ───── 0. 학생 입장 코드 ─────
-  await check('입장 코드: 배포 설정에 확인값만 있고(코드 없음) 학생 화면은 입장 코드부터 묻는다', async () => {
-    assert.ok(ENTRY_HASH, 'data/assessment.json에 entry 확인값');
+  await check('입장 코드: 배포 설정에 입장 코드가 없으면 학생 화면은 묻지 않고 바로 활동 시작 안내로', async () => {
+    if (ENTRY_HASH) return; // 입장 코드를 다시 켠 배포에서는 아래 시험(임시 코드)으로 확인
     const cg = await newCtx({ viewport: { width: 1280, height: 800 }, entry: false });
-    const pg = await cg.newPage(); watch(pg, 'entry-real');
+    const pg = await cg.newPage(); watch(pg, 'entry-none');
     await pg.goto(BASE);
-    await pg.waitForSelector('#entry-gate #entry-code');
-    assert.equal(await pg.$('#asmt-root'), null, '활동 시작 안내보다 먼저');
-    assert.equal(await pg.$('#btn-start'), null, '앱 화면(시작 화면)을 그리지 않음');
-    assert.ok(await pg.$('#loading'), '앱은 입장 전 상태 그대로');
-    await pg.fill('#entry-code', '0000'); await pg.click('#entry-submit');
-    await pg.waitForFunction(() => /맞지 않습니다/.test(document.querySelector('#entry-msg')?.textContent || ''));
-    assert.ok(await pg.$('#entry-gate'));
+    await pg.waitForSelector('.asmt-guide [data-act=start]');
+    assert.equal(await pg.$('#entry-gate'), null, '입장 코드 화면 없음');
     await cg.close();
   });
   await check('입장 코드: 맞는 코드면 활동 시작 안내로, 새로고침해도 다시 묻지 않고 새 탭은 다시 묻는다, 교사 화면은 묻지 않음', async () => {
@@ -626,7 +621,7 @@ try {
   });
   await check('교사용: 임시 후보에 교사 검토 필요 표시, 기본 설정 검증 통과', async () => {
     assert.ok(await tp.isVisible('#t-review-badge'));
-    assert.match(await tp.textContent('#t-entry-state'), /입장 코드가 설정되어 있습니다/);
+    assert.match(await tp.textContent('#t-entry-state'), ENTRY_HASH ? /입장 코드가 설정되어 있습니다/ : /입장 코드가 없습니다/);
     assert.match(await tp.textContent('#t-records-note'), /부정행위를 판정하거나 감점하지 마십시오/, '기록 해석 유의 사항은 교사 화면에');
     assert.equal(await tp.$('#t-records-dl'), null, '이탈 기록 받기 없음(PDF에 포함)');
     assert.match(await tp.textContent('#t-records-note'), /PDF 보고서의 '화면 이탈 기록'/);
@@ -670,7 +665,7 @@ try {
     assert.equal(dep.suggestedFilename(), 'assessment.json');
     assert.ok(!d.includes('교사메모비밀문장')); assert.ok(t2.includes('교사메모비밀문장'));
     const j = JSON.parse(d); assert.equal(j.version, 3); assert.equal(j.month, '2026-08'); assert.equal(j.questions.q10, false);
-    assert.equal(j.entry?.hash, ENTRY_HASH, '학생용 배포 파일에 입장 코드 확인값이 이어짐');
+    assert.equal(j.entry?.hash ?? null, ENTRY_HASH, '학생용 배포 파일에 배포 설정의 입장 코드(없으면 없음)가 이어짐');
   });
 
   // ───── 미리보기: 교사 설정 적용, 학생 답과 분리 ─────
