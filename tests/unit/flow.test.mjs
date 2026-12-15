@@ -135,7 +135,7 @@ test('보고서: 공개 전에는 기상·태풍·위상·⑨ 내용 없음, 공
   assert.ok(!/무결성|지울 수 있|지워졌을|data\/raw\//.test(allText(m)), '보고서에 교사용 유의 사항·저장소 경로 없음');
   const s2 = m.sections.find((s) => s.key === 'inq2');
   const f3 = s2.items.find((x) => x.id === 'f3');
-  assert.equal(f3.panels.filter((p) => p.spec).length, 3, '세 지역(확대 그래프 없음)');
+  assert.equal(f3.panels.filter((p) => p.spec).length, 3, '세 관측소(확대 그래프 없음)');
   const th = s2.items.find((x) => x.id === 'think2');
   assert.equal(th.label, '추가 생각(선택)');
   assert.ok(!/평가|응시/.test(allText(m)), '보고서에 평가·응시라는 말 없음');
@@ -232,7 +232,7 @@ test('문항 ④ 배치판: 달 1·달 2의 위치각 저장, 옮기지 않은 �
   assert.equal(c.answers.q4.oldOrbits.neap.moon.x, 430, '이전 배치판 배치 보관');
 });
 
-test('탐구 2 같은 축: 지역마다 기간 평균을 0으로, 세 그래프 세로 범위·눈금 동일', async () => {
+test('탐구 2 같은 축: 관측소마다 기간 평균을 0으로, 세 그래프 세로 범위·눈금 동일', async () => {
   const { inq2Specs, inq2Series } = await import('../../js/chart/assess.js');
   const ad = applySetup(await load('khoa-assess-2025-26'), deployed());
   const specs = inq2Specs({ width: 600, height: 190, measure }, ad, 'same');
@@ -298,7 +298,7 @@ test('문항 ⑨: 서술형(글). 잠시 쓰였던 세부 문항 형식 답은 �
   assert.equal(sanitizeState(raw).answers.q11prev, undefined);
 });
 
-test('탐구 2 지역별 확대: 값은 같은 축과 같고(평균 0) 세로축만 지역마다 늘림', async () => {
+test('탐구 2 관측소별 확대: 값은 같은 축과 같고(평균 0) 세로축만 관측소마다 늘림', async () => {
   const { inq2Specs } = await import('../../js/chart/assess.js');
   const ad = applySetup(await load('khoa-assess-2025-26'), deployed());
   const ctx = { width: 600, height: 200, measure, fontSize: 12 };
@@ -306,7 +306,7 @@ test('탐구 2 지역별 확대: 값은 같은 축과 같고(평균 0) 세로축
   assert.deepEqual(own[2].series[0].points.slice(0, 30), same[2].series[0].points.slice(0, 30));
   assert.ok(own[2].y.domain[1] < same[2].y.domain[1] / 4, `묵호 ${own[2].y.domain} vs ${same[2].y.domain}`);
   assert.ok(own[0].y.domain[1] > own[2].y.domain[1]);
-  for (const sp of own) { assert.equal(sp.y.domain[0], -sp.y.domain[1]); assert.match(sp.header.subtitle, /지역별 확대/); assert.equal(sp.y.label, '평균과의 차이 (cm)'); }
+  for (const sp of own) { assert.equal(sp.y.domain[0], -sp.y.domain[1]); assert.match(sp.header.subtitle, /관측소별 확대/); assert.equal(sp.y.label, '평균과의 차이 (cm)'); }
 });
 
 test('보고서 화면 이탈 기록: 진행 중 세션 자세히, 같은 시간대 다른 세션 요약, 전체화면 모드 없으면 절 없음', async () => {

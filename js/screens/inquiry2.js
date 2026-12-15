@@ -1,4 +1,4 @@
-// 탐구 2 — 지역별 차이 (인천·부산·묵호 예측 조위, 같은 시간 축)
+// 탐구 2 — 해역별 차이 (인천·부산·묵호 예측 조위, 같은 시간 축)
 import { h } from '../util/dom.js';
 import { fmtNum, escapeHtml } from '../util/format.js';
 import { fmtDateTime, fmtRange } from '../util/time.js';
@@ -39,9 +39,9 @@ export function render(app, container) {
     } }, label);
     return b;
   };
-  seg.append(mk('same', '같은 축(평균 0)'), mk('own', '지역별 확대'));
+  seg.append(mk('same', '같은 축(평균 0)'), mk('own', '관측소별 확대'));
   card.append(h('div', { class: 'card-head' },
-    h('h2', {}, `세 지역의 예측 조위 · ${fmtRange(view[0], view[1], tz)}`),
+    h('h2', {}, `세 관측소의 예측 조위 · ${fmtRange(view[0], view[1], tz)}`),
     h('p', { class: 'data-line' }, `예측 조위: ${PREDICTED_TEXT}`),
     h('p', { class: 'notice notice-warn small', id: 'datum-caution' }, DATUM_CAUTION)),
   h('div', { class: 'tool-inline' }, h('b', { class: 'small' }, '세로 눈금 '), seg));
@@ -84,7 +84,7 @@ export function render(app, container) {
   if (sh5) {
     const row = h('p', { class: 'answer-line order-line', id: 'q5-order' });
     const sels = [0, 1, 2].map((i) => {
-      const sel = h('select', { id: `q5-${i}`, 'aria-label': `조차가 ${i + 1}번째로 큰 지역` });
+      const sel = h('select', { id: `q5-${i}`, 'aria-label': `조차가 ${i + 1}번째로 큰 관측소` });
       sel.innerHTML = `<option value="">선택</option>${names.map(([id, n]) => `<option value="${id}">${escapeHtml(n)}</option>`).join('')}`;
       sel.value = S().answers.q5[i] || '';
       sel.addEventListener('change', () => store.update((s) => { s.answers.q5[i] = sel.value; }, { topic: 'answer' }));

@@ -226,7 +226,7 @@ try {
 
   // ───── 3. 탐구 2 ─────
   await go(page, 'inq2');
-  await check('탐구 2: 세 지역 같은 시간 축, 기준면 주의, 원인 정보 없음', async () => {
+  await check('탐구 2: 세 관측소 같은 시간 축, 기준면 주의, 원인 정보 없음', async () => {
     await noSpoiler(page, '탐구 2');
     assert.equal(await page.$$eval('#inq2-charts > .chart-view', (x) => x.length), 3);
     assert.match(await page.textContent('#datum-caution'), /높이의 기준\(0 cm\)이 달라/);
@@ -238,24 +238,24 @@ try {
     assert.ok(ticks[0].length > 0 && ticks[0] === ticks[1] && ticks[1] === ticks[2], ticks.join(' | '));
     assert.match(await page.textContent('#inq2-charts'), /평균과의 차이/);
   });
-  await check('탐구 2: 확대해서 보기 없음, 눈금 버튼은 같은 축·지역별 확대, ⑤⑥ 그래프 안내', async () => {
+  await check('탐구 2: 확대해서 보기 없음, 눈금 버튼은 같은 축·관측소별 확대, ⑤⑥ 그래프 안내', async () => {
     assert.equal(await page.$('#inq2-zoom'), null);
-    assert.equal(await page.textContent('#inq2-scale-own'), '지역별 확대');
+    assert.equal(await page.textContent('#inq2-scale-own'), '관측소별 확대');
     assert.match(await page.textContent('#q-q5'), /조차 비교는 ‘같은 축’으로 보세요/);
-    assert.match(await page.textContent('#q-q6'), /반복 모양은 ‘지역별 확대’로 크게 보세요/);
+    assert.match(await page.textContent('#q-q6'), /반복 모양은 ‘관측소별 확대’로 크게 보세요/);
   });
   await page.click('#inq2-scale-own');
-  await check('탐구 2: 지역별 확대 — 지역마다 눈금이 다르고(묵호가 가장 촘촘), 선택 저장', async () => {
+  await check('탐구 2: 관측소별 확대 — 관측소마다 눈금이 다르고(묵호가 가장 촘촘), 선택 저장', async () => {
     assert.equal((await stateOf(page)).ui.inq2Scale, 'own');
     const ticks = await page.$$eval('#inq2-charts > .chart-view', (vs) => vs.map((v) => [...v.querySelectorAll('.chart-svg svg text')].map((t) => t.textContent).filter((x) => /^[−-]?\d+$/.test(x)).join(',')));
     assert.notEqual(ticks[0], ticks[2]);
-    assert.match(await page.textContent('#inq2-charts'), /지역별 확대\(지역마다 눈금이 다름/);
+    assert.match(await page.textContent('#inq2-charts'), /관측소별 확대\(관측소마다 눈금이 다름/);
   });
   await page.click('#inq2-scale-same');
   await check('탐구 2: 잠깐 생각하기 — 선택 표시(평가라는 말 없음), ⑤⑥을 다 쓰기 전에는 [설명 보기]를 열 수 없음', async () => {
     assert.match(await page.textContent('#think2'), /💭 잠깐 생각하기 \(선택\)/);
     assert.ok(!/평가/.test(await page.textContent('#think2')));
-    assert.match(await page.textContent('#think2'), /같은 달과 태양의 영향을 받는데, 지역마다 조차가 다른 이유는 무엇일까요\?/);
+    assert.match(await page.textContent('#think2'), /같은 달과 태양의 영향을 받는데, 해역마다 조차가 다른 이유는 무엇일까요\?/);
     assert.match(await page.textContent('#think2'), /힌트: 바다의 깊이와 해안의 모양을 떠올려 보세요\./);
     assert.equal(await page.isVisible('#think2-explain'), false);
     assert.equal(await page.isDisabled('#think2-toggle'), true);
@@ -265,7 +265,7 @@ try {
   await page.selectOption('#q5-0', 'DT_0001'); await page.selectOption('#q5-1', 'DT_0005'); await page.selectOption('#q5-2', 'DT_0006');
   await page.check('#q6-DT_0001-0'); await page.fill('#q6-DT_0001-reason', '하루에 두 번 비슷한 높이');
   await page.check('#q6-DT_0006-3'); await page.fill('#q6-DT_0006-reason', '변화가 작아 판단이 어려움');
-  await check('탐구 2: ⑥의 한 지역이라도 비어 있으면 여전히 잠김', async () => assert.equal(await page.isDisabled('#think2-toggle'), true));
+  await check('탐구 2: ⑥의 한 관측소라도 비어 있으면 여전히 잠김', async () => assert.equal(await page.isDisabled('#think2-toggle'), true));
   await page.check('#q6-DT_0005-0'); await page.fill('#q6-DT_0005-reason', '하루 두 번 반복');
   await check('탐구 2: ⑤⑥을 다 쓰면 [설명 보기]로 펼침·접기, 설명은 처음에 접힘', async () => {
     assert.equal(await page.isDisabled('#think2-toggle'), false);
@@ -402,7 +402,7 @@ try {
     assert.ok(new RegExp(`\\b${pages}\\s*/\\s*${pages}\\b`).test(txt));
   });
   await check('PDF 구성 순서', async () => {
-    const order = ['학생 정보와 자료', '탐구 1. 조석의 규칙', '탐구 2. 지역별 차이', '탐구 3. 특이한 변화', '종합', '활동 기록', '화면 이탈 기록', '자료 출처와 분석의 한계'];
+    const order = ['학생 정보와 자료', '탐구 1. 조석의 규칙', '탐구 2. 해역별 차이', '탐구 3. 특이한 변화', '종합', '활동 기록', '화면 이탈 기록', '자료 출처와 분석의 한계'];
     let pos = -1;
     for (const o of order) { const i = norm(body).indexOf(norm(o), pos + 1); assert.ok(i > pos, o); pos = i; }
   });

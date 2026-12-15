@@ -133,7 +133,7 @@ export function buildReport(ad, state, { attempts = null, others = [], departure
   const s2 = { key: 'inq2', title: `탐구 2. ${INQUIRIES[1].title}`, sub: `인천·부산·묵호 예측 조위 · ${fmtRange(ad.win.inq2[0], ad.win.inq2[1], tz)} · ${DATUM_CAUTION}`, items: [] };
   if (on(Q5) || on(Q6)) {
     const mode = state.ui?.inq2Scale === 'own' ? 'own' : 'same';
-    s2.items.push(fig('f3', `그림 3. 세 지역의 예측 조위(같은 시간 축, 세로축: ${mode === 'same' ? '세 지역 같은 축(지역마다 기간 평균을 0으로)' : '지역별 확대(지역마다 눈금이 다름)'})와 관측소 위치`, [
+    s2.items.push(fig('f3', `그림 3. 세 관측소의 예측 조위(같은 시간 축, 세로축: ${mode === 'same' ? '세 관측소 같은 축(관측소마다 기간 평균을 0으로)' : '관측소별 확대(관측소마다 눈금이 다름)'})와 관측소 위치`, [
       ...ad.stationList.map((s, i) => ({ height: i === ad.stationList.length - 1 ? 165 : 150, spec: (ctx) => inq2Specs(ctx, ad, mode)[i] })),
       { map: (w, measure, fs) => stationsMapLayout({ stations: ad.stationList, width: w, measure, fontSize: fs, title: '관측소 위치' }), maxWidth: 240 },
     ]));
@@ -238,7 +238,7 @@ export function infoRows(ad, state) {
     ['학생', studentLine(state.student)],
     ['관측소', ad.stationList.map((s) => `${s.name}(${s.id}, ${s.sea})`).join(', ') + ' · 대표 관측소 부산'],
     ['탐구 1 (부산 예측)', `3일 ${fmtRange(W.inq1[0], W.inq1[1], tz)} · 한 달 ${ad.setup.month}${ad.studentPeriod?.month || ad.studentPeriod?.inq1 ? ' (학생이 고른 기간)' : ''}`],
-    ['탐구 2 (세 지역 예측)', `${fmtRange(W.inq2[0], W.inq2[1], tz)}${ad.studentPeriod?.inq2 ? ' (학생이 고른 기간)' : ''}`],
+    ['탐구 2 (세 관측소 예측)', `${fmtRange(W.inq2[0], W.inq2[1], tz)}${ad.studentPeriod?.inq2 ? ' (학생이 고른 기간)' : ''}`],
     ['탐구 3 (부산 관측)', `${PERIOD_NAMES.a} ${fmtRange(W.a[0], W.a[1], tz)} / ${PERIOD_NAMES.b} ${fmtRange(W.b[0], W.b[1], tz)}`],
     ['시간대', `${tz.name || tz.label}${ad.timeBasis?.confirmed ? ' — 공식 자료와 대조해 확인' : ' — 확인되지 않음'}`],
     ['추가 자료 확인', rv.weather ? fmtDateTime(rv.weather.at, localTz()) : '하지 않음'],
@@ -273,7 +273,7 @@ export function limitationNotes(ad, state) {
   const out = [
     `일정한 간격(${ad.st[ad.rep].predicted10 ? '탐구 1의 3일 그래프는 10분, 나머지는 ' : ''}1시간)의 자료를 직선으로 이었다. 실제 만조·간조 시각과 높이는 자료 값과 조금 다를 수 있다.`,
     '만조·간조, 대조·소조, 조석 형태는 학생이 자료를 보고 판단한 것이며, 앱이 정답을 정하지 않았다.',
-    '관측소마다 높이의 기준(0 cm)이 달라 관측소끼리 조위 숫자로 해수면 높낮이를 비교하지 않았다(탐구 2는 지역마다 기간 평균을 0으로 맞춰 오르내림만 비교).',
+    '관측소마다 높이의 기준(0 cm)이 달라 관측소끼리 조위 숫자로 해수면 높낮이를 비교하지 않았다(탐구 2는 관측소마다 기간 평균을 0으로 맞춰 오르내림만 비교).',
     '결측·오류값은 0으로 바꾸지 않고 빈 값으로 두었다.',
   ];
   if (rv.weather) out.push('기상 자료는 조위관측소에서 약 1 km 떨어진 기상청 ASOS 지점의 값이다(2022년 9월은 조위관측소 기상 자료가 제공되지 않음). 기압은 조위관측소 자체 기압과 거의 같았으나 바람은 장소에 따라 다를 수 있다. 해면기압만 사용했다(현지기압과 섞지 않음). 태풍 중심기압은 관측소 기압으로 쓰지 않았다.');

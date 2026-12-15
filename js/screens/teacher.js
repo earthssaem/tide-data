@@ -1,5 +1,5 @@
 // 교사용 수업 설정 화면 (?mode=teacher)
-// - 문항 켜기·끄기, 기본 분석 연월, 탐구 1 구간(3일 + 문항 ②의 24시간), 탐구 2 지역 비교 기간, 탐구 3 비교 기간(A·B), 교사용 메모
+// - 문항 켜기·끄기, 기본 분석 연월, 탐구 1 구간(3일 + 문항 ②의 24시간), 탐구 2 해역 비교 기간, 탐구 3 비교 기간(A·B), 교사용 메모
 // - 저장된 교사 설정이 학생용 배포 설정과 다르면 다른 항목을 보여 주고 [배포 설정 값으로 맞추기]를 제공
 // - 교사 로그인(서버에서 비밀번호·세션 확인)을 통과해야 화면이 열린다. 교사용 메모가 든 설정은 서버 저장소가 있으면
 //   로그인으로 보호된 API(/api/teacher/setup)에 저장하고, 없으면 이 브라우저에만 저장한다. 학생에게는 적용되지 않는다.
@@ -320,7 +320,7 @@ function editor(app, T) {
   const d0 = ad.st[ad.rep].predicted.points[0].t, d1 = ad.st[ad.rep].predicted.points.at(-1).t;
   const i2s = cfg.inq2.start.slice(0, 10);
   const i2len = Math.max(1, daysBetween(i2s, cfg.inq2.end.slice(0, 10)));
-  const fs3 = h('fieldset', { class: 't-fieldset' }, h('legend', {}, '탐구 2 — 지역 비교 기간(인천·부산·묵호 예측 조위)'));
+  const fs3 = h('fieldset', { class: 't-fieldset' }, h('legend', {}, '탐구 2 — 해역 비교 기간(인천·부산·묵호 예측 조위)'));
   fs3.append(h('div', { class: 't-row' },
     h('b', {}, '시작일 '), sel('t-inq2-start', '탐구 2 시작일', dayOptions(mm0, mm1 - DAY), i2s, (v) => { cfg.inq2 = { start: `${v} 00:00`, end: `${addDaysStr(v, i2len)} 00:00` }; }),
     h('b', {}, ' 길이 '), sel('t-inq2-len', '탐구 2 길이', [1, 2, 3, 4, 5, 7].map((n) => [String(n), `${n}일`]), String(i2len), (v) => { cfg.inq2.end = `${addDaysStr(i2s, Number(v))} 00:00`; }),

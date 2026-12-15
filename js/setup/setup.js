@@ -199,11 +199,11 @@ export function validateSetup(ad0, cfg) {
     else add('warn', '탐구 1 구간', `이 구간에는 10분 간격 예측 자료가 없어 1시간 간격으로 표시합니다(10분 자료가 있는 달: ${(p10?.months || []).join(', ') || '없음'}).`);
   }
   const [a2, b2] = raw(st.inq2);
-  if (!Number.isFinite(a2) || !Number.isFinite(b2) || b2 <= a2) add('error', '탐구 2 기간', '탐구 2 지역 비교 기간의 시각 형식이 올바르지 않습니다.');
+  if (!Number.isFinite(a2) || !Number.isFinite(b2) || b2 <= a2) add('error', '탐구 2 기간', '탐구 2 해역 비교 기간의 시각 형식이 올바르지 않습니다.');
   else {
     const miss = ad.stationList.map((s) => [s.name, coverage(ad.st[s.id], 'predicted', a2, b2)]).filter(([, c]) => c.missing);
     const hrs = (b2 - a2) / HOUR;
-    if (hrs < 24 || hrs > 24 * 15) add('warn', '탐구 2 기간', `지역 비교 기간 ${Math.round(hrs)}시간 — 1~15일을 권장합니다.`);
+    if (hrs < 24 || hrs > 24 * 15) add('warn', '탐구 2 기간', `해역 비교 기간 ${Math.round(hrs)}시간 — 1~15일을 권장합니다.`);
     if (miss.length) add('warn', '탐구 2 기간', `예측 조위 결측: ${miss.map(([n, c]) => `${n} ${c.missing}개`).join(', ')}`);
     else add('ok', '탐구 2 기간', `${fmtRange(a2, b2, tz)} · 인천·부산·묵호 예측 조위 결측 없음`);
   }

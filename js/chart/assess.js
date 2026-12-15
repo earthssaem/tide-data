@@ -174,10 +174,10 @@ export function inq1MonthSpec(ctx, ad, ans, { showMoon = false, focusDay = null,
 
 // ───────────── 탐구 2 ─────────────
 /**
- * 탐구 2에 그릴 값: 지역마다 이 기간의 평균을 0으로 한 높이(예측 조위 − 기간 평균).
+ * 탐구 2에 그릴 값: 관측소마다 이 기간의 평균을 0으로 한 높이(예측 조위 − 기간 평균).
  *   관측소마다 높이의 기준(0 cm)이 달라 원래 숫자를 놓으면 높낮이 비교처럼 보이므로, 평균을 빼서 오르내림만 남긴다.
- * 'same'(같은 축): 세 지역을 똑같은 세로축에 — 조차 비교용.
- * 'own'(지역별 확대): 지역마다 세로축을 그 지역의 오르내림에 맞춰 늘림 — 반복 모양 보기용(조차 비교에는 쓰지 않음).
+ * 'same'(같은 축): 세 관측소를 똑같은 세로축에 — 조차 비교용.
+ * 'own'(관측소별 확대): 관측소마다 세로축을 그 관측소의 오르내림에 맞춰 늘림 — 반복 모양 보기용(조차 비교에는 쓰지 않음).
  */
 export function inq2Series(ad, mode = 'same') {
   const view = ad.win.inq2;
@@ -206,7 +206,7 @@ export function inq2Specs(ctx, ad, mode = 'same', { cursor = null } = {}) {
   return list.map(({ s, series }, i) => tideSpec({ ...ctx, hideXTitle: i < list.length - 1 }, {
     cd: ad.st[s.id], kind: 'predicted', series, view, yDomain: doms[i], tickStep: steps[i],
     title: `${s.name} (${s.sea}) 예측 조위`,
-    subtitle: `${fmtRange(view[0], view[1], ad.tz)} · 세로축: ${mode === 'same' ? '세 지역 같은 축(지역마다 이 기간의 평균 높이를 0으로)' : '지역별 확대(지역마다 눈금이 다름 — 조차 비교는 같은 축으로)'}${sampleTag(ad.st[s.id])}`,
+    subtitle: `${fmtRange(view[0], view[1], ad.tz)} · 세로축: ${mode === 'same' ? '세 관측소 같은 축(관측소마다 이 기간의 평균 높이를 0으로)' : '관측소별 확대(관측소마다 눈금이 다름 — 조차 비교는 같은 축으로)'}${sampleTag(ad.st[s.id])}`,
     yLabel: '평균과의 차이 (cm)',
     legendLabel: '예측 조위 − 이 기간의 평균 (1시간 간격 값을 이은 선)',
     zeroLine: true, zeroLabel: '기간 평균',
