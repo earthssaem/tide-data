@@ -183,7 +183,7 @@ try {
     assert.ok(tx.includes(`${fmtV(pred10.get('2026-09-11 03:00'))} cm`) && tx.includes('2026-09-11 09:30') && tx.includes(`${fmtV(pred10.get('2026-09-11 09:30'))} cm`));
     assert.ok(!/조차\s*\d/.test(await page.textContent('#q-q1')) || true, '조차는 앱이 계산하지 않음');
   });
-  await page.fill('#q1-range', '112'); await page.fill('#q2-high', '2'); await page.fill('#q2-low', '2'); await page.fill('#q2-period', '12.4');
+  await page.fill('#q1-range', '112'); await page.fill('#q2-high', '2'); await page.fill('#q2-low', '2'); await page.fill('#q2-period', '12'); await page.fill('#q2-period-min', '25');
   await check('탐구 1 ②: 24시간 구간 표시', async () => assert.match(await page.textContent('#q-q2'), /2026-09-11 00:00 ~ 09-12 00:00/));
   await kbPick('#inq1-daily', 12); await page.click('#q3-set-spring');
   await kbPick('#inq1-daily', 8); await page.click('#q3-set-neap'); // 이어서 8칸 → 9/20
@@ -418,7 +418,7 @@ try {
     assert.ok(body.includes('대조로 고른 날: 2026년 9월 12일'));
     assert.ok(norm(body).includes(norm('조차가 크고 작은 이유: 대조일 때는 태양·지구·달이 일직선이 되어')));
     assert.ok(body.includes('조차: 112 cm'));
-    assert.ok(body.includes('만조 2회 / 간조 2회 / 만조에서 다음 만조까지 약 12.4시간'));
+    assert.ok(body.includes('만조 2회 / 간조 2회 / 만조에서 다음 만조까지 약 12시간 25분'));
     assert.ok(body.includes('인천 > 부산 > 묵호'));
     assert.ok(body.includes('묵호: 판단 어려움 — 변화가 작아 판단이 어려움'));
     assert.ok(txt.includes('마지막줄확인용문장'));

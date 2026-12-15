@@ -30,7 +30,7 @@ export const currentWorkKey = () => workKey;
 export function emptyAnswers() {
   return {
     q1: { high: null, low: null, range: '' },
-    q2: { high: '', low: '', period: '' },
+    q2: { high: '', low: '', period: '', periodMin: '' }, // period: 시간, periodMin: 분
     q3: { spring: null, neap: null },
     q4: { spring: null, neap: null, reason: '' },
     q5: ['', '', ''],
@@ -213,7 +213,7 @@ export function sanitizeAnswers(a) {
   const q1 = isObj(x.q1) ? x.q1 : {};
   out.q1 = { high: pick(q1.high), low: pick(q1.low), range: shortText(q1.range, 20) };
   const q2 = isObj(x.q2) ? x.q2 : {};
-  out.q2 = { high: shortText(q2.high, 10), low: shortText(q2.low, 10), period: shortText(q2.period, 10) };
+  out.q2 = { high: shortText(q2.high, 10), low: shortText(q2.low, 10), period: shortText(q2.period, 10), periodMin: shortText(q2.periodMin, 10) };
   const q3 = isObj(x.q3) ? x.q3 : {};
   out.q3 = { spring: typeof q3.spring === 'string' && DAY_KEY.test(q3.spring) ? q3.spring : null, neap: typeof q3.neap === 'string' && DAY_KEY.test(q3.neap) ? q3.neap : null };
   const q4 = isObj(x.q4) ? x.q4 : {};

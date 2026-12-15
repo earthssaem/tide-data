@@ -14,7 +14,7 @@ const filled = (s) => {
   const a = s.answers;
   let n = 0;
   if (a.q1.high || a.q1.low || a.q1.range) n++;
-  if (a.q2.high || a.q2.low || a.q2.period) n++;
+  if (a.q2.high || a.q2.low || a.q2.period || a.q2.periodMin) n++;
   if (a.q3.spring || a.q3.neap) n++;
   if (a.q4.spring || a.q4.neap) n++;
   if (a.q5.some(Boolean)) n++;

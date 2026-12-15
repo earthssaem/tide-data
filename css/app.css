@@ -512,6 +512,7 @@ textarea:focus { border-color: var(--teal); }
 .pick-now { font-size: .92rem; margin-right: .3rem; }
 .answer-line { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin: .45rem 0; font-weight: 600; }
 .num-field { display: inline-flex; align-items: center; gap: .2rem; }
+.num-group { display: inline-flex; align-items: center; gap: .5rem; } /* 시간·분처럼 한 묶음으로 줄바꿈 */
 .num-input { font: inherit; padding: .25rem .4rem; border: 1.5px solid var(--line); border-radius: 6px; text-align: right; width: 4.6rem; }
 .num-input:focus { outline: 3px solid var(--teal); outline-offset: 1px; }
 .num-input[readonly] { background: #eef1f4; }

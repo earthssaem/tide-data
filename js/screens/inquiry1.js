@@ -141,7 +141,8 @@ export function render(app, container) {
     sh.body.append(h('p', { class: 'small muted' }, `24시간: ${fmtRange(ad.win.count[0], ad.win.count[1], tz)}`),
       h('p', { class: 'answer-line' }, '만조 ', numberInput({ id: 'q2-high', value: a.high, label: '만조 횟수', unit: '회', width: 3, onInput: set('high') }),
         ' / 간조 ', numberInput({ id: 'q2-low', value: a.low, label: '간조 횟수', unit: '회', width: 3, onInput: set('low') })),
-      h('p', { class: 'answer-line' }, '만조에서 다음 만조까지 약 ', numberInput({ id: 'q2-period', value: a.period, label: '만조에서 다음 만조까지 시간', unit: '시간', width: 4, onInput: set('period') })));
+      h('p', { class: 'answer-line' }, '만조에서 다음 만조까지 약 ', h('span', { class: 'num-group' }, numberInput({ id: 'q2-period', value: a.period, label: '만조에서 다음 만조까지 시간', unit: '시간', width: 4, onInput: set('period') }),
+        numberInput({ id: 'q2-period-min', value: a.periodMin, label: '만조에서 다음 만조까지 분', unit: '분', width: 3, onInput: set('periodMin') }))));
     return sh.li;
   })();
   // ③

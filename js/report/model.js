@@ -35,8 +35,8 @@ export function answerLines(ad, state, q) {
       return L;
     }
     case 'q2': {
-      if (![a.high, a.low, a.period].some((x) => String(x || '').trim())) return [];
-      return [`만조 ${a.high || '□'}회 / 간조 ${a.low || '□'}회 / 만조에서 다음 만조까지 약 ${a.period || '□'}시간`];
+      if (![a.high, a.low, a.period, a.periodMin].some((x) => String(x || '').trim())) return [];
+      return [`만조 ${a.high || '□'}회 / 간조 ${a.low || '□'}회 / 만조에서 다음 만조까지 약 ${a.period || '□'}시간 ${a.periodMin || '□'}분`];
     }
     case 'q3': {
       const t = (k) => { const [y, mo, d] = k.split('-').map(Number); return `${y}년 ${mo}월 ${d}일(${'일월화수목금토'[new Date(Date.UTC(y, mo - 1, d)).getUTCDay()]})`; };

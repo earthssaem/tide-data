@@ -90,7 +90,7 @@ export function periodBar(app, which) {
         if (s.answers.q3.neap && !inMonth(s.answers.q3.neap)) s.answers.q3.neap = null;
       }, { topic: 'answer', immediate: true });
       const a2 = S().answers.q2;
-      if (countMoved && (a2.high || a2.low || a2.period)) toast('24시간 색칠 구간이 바뀌었습니다. ②의 답을 다시 확인하세요.');
+      if (countMoved && (a2.high || a2.low || a2.period || a2.periodMin)) toast('24시간 색칠 구간이 바뀌었습니다. ②의 답을 다시 확인하세요.');
     } else {
       app.store.update((s) => { s.period = next; }, { topic: 'ui', immediate: true });
     }
